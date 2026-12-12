@@ -41,6 +41,17 @@ The main run uses 300 training sequences of 480 hours each, with a separate seed
 
 Each forecast starts from observed storage. Performance on recursive forecasts or real reservoirs remains untested.
 
+## How the experiment was developed
+
+The [experiment specification](docs/spec.md) sets separate tests for forecast accuracy and conservation. One check catches a subtle mistake early. If the constrained model creates water **before its first training step**, inspect the output equation and units before tuning the optimizer.
+
+| Document | What it covers |
+|---|---|
+| [Specification](docs/spec.md) | The prediction task, information available at each hour and acceptance criteria |
+| [Architecture](docs/architecture.md) | How the same observations reach the LSTM and the balance equation in different units |
+| [Experiment log](docs/tasks.md) | Checks, fixes and results for all five training set sizes |
+| [AI-assisted workflow](docs/aiRules.md) | How changes were scoped, reviewed and verified with notebook outputs |
+
 ## Run locally
 
 Use Python 3.13 in a fresh virtual environment. The notebook generates all data locally and runs on CPU.
